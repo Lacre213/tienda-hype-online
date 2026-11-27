@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isSection, SECTION_LABEL } from "@/lib/constants";
-import { getCategories, getPublishedInfoPages, getSettings, settingText } from "@/lib/data";
+import { getPublishedInfoPages, getSettings, settingText } from "@/lib/data";
 import { CartProvider } from "@/components/shop/cart";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
@@ -26,7 +26,7 @@ export default async function SectionLayout({
   const { section } = await params;
   if (!isSection(section)) notFound();
 
-  const [categories, settings, pages] = await Promise.all([getCategories(), getSettings(), getPublishedInfoPages()]);
+  const [settings, pages] = await Promise.all([getSettings(), getPublishedInfoPages()]);
 
   return (
     <CartProvider>
@@ -37,7 +37,7 @@ export default async function SectionLayout({
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-surface focus:p-3">
           Saltar al contenido
         </a>
-        <ShopHeader section={section} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+        <ShopHeader section={section} />
         <main id="contenido" className="flex-1">
           {children}
         </main>

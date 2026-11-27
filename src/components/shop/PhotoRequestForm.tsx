@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PhotoPicker, { type PickedPhoto } from "./PhotoPicker";
 import Icon from "@/components/ui/Icon";
 import { uploadRequestPhoto } from "@/lib/images";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { friendlyError } from "@/lib/format";
 import { saveToken } from "./cart";
+import { takePendingPhotos } from "./HeroUpload";
 import type { Category, Color, Section, Size, SizeSystem } from "@/lib/types";
 
 export default function PhotoRequestForm({
@@ -63,6 +64,15 @@ export default function PhotoRequestForm({
     setPhotos((prev) => [...prev, ...added]);
     added.forEach(upload);
   }
+
+  // Fotos elegidas desde el cuadro del inicio de la tienda.
+  const tookPending = useRef(false);
+  useEffect(() => {
+    if (tookPending.current) return;
+    tookPending.current = true;
+    const files = takePendingPhotos();
+    if (files.length) addFiles(files);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function replace(id: string, file: File) {
     const np: PickedPhoto = { id: crypto.randomUUID(), file, preview: URL.createObjectURL(file), status: "subiendo" };

@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { PageHeader, Segmented, Toggle, useLookups, useToast } from "./ui";
 import Icon from "@/components/ui/Icon";
-import { friendlyError, publicImage, slugify } from "@/lib/format";
-import { uploadOptimized, validateImageFile } from "@/lib/images";
+import { friendlyError, slugify } from "@/lib/format";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Tab = "general" | "portada" | "categorias" | "tallas" | "colores" | "bot" | "paginas";
@@ -20,7 +19,7 @@ export default function SettingsView({ initialTab }: { initialTab?: string }) {
           onChange={setTab}
           options={[
             { value: "general", label: "Tienda" },
-            { value: "portada", label: "Portada" },
+            { value: "portada", label: "Inicio" },
             { value: "categorias", label: "Categorías" },
             { value: "tallas", label: "Tallas" },
             { value: "colores", label: "Colores" },
@@ -106,61 +105,24 @@ function GeneralTab() {
 
 function HomeTab() {
   const toast = useToast();
-  const { values, setValues, save } = useSettings(["home_men_image", "home_women_image"]);
-  const men = useRef<HTMLInputElement>(null);
-  const women = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState<string | null>(null);
+  const { values, setValues, save } = useSettings(["home_how_it_works"]);
   if (!values) return <div className="skeleton h-64 rounded-card" />;
+  const text = typeof values.home_how_it_works === "string" ? (values.home_how_it_works as string) : "";
 
-  async function upload(key: string, f: File | undefined) {
-    if (!f) return;
-    const err = validateImageFile(f);
-    if (err) return toast(err, "bad");
-    setBusy(key);
-    try {
-      const up = await uploadOptimized("catalogo", "portada", f);
-      const next = { ...values, [key]: up.path };
-      const { error } = await save({ [key]: up.path });
-      if (error) throw error;
-      setValues(next);
-      toast("Imagen de portada actualizada");
-    } catch (e) {
-      toast(friendlyError(e), "bad");
-    }
-    setBusy(null);
-  }
-  async function clear(key: string) {
-    await save({ [key]: "" });
-    setValues({ ...values, [key]: "" });
+  async function onSave() {
+    const { error } = await save({ home_how_it_works: text });
+    if (error) return toast(friendlyError(error), "bad");
+    toast("Texto guardado");
   }
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted">
-        La portada muestra solo MEN y WOMEN. Sube una foto de producto para cada lado (sin personas). Si no subes ninguna, se usa una textura del diseño de cada universo.
-      </p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {(["home_men_image", "home_women_image"] as const).map((k) => {
-          const src = publicImage("catalogo", typeof values[k] === "string" ? (values[k] as string) : "");
-          const ref = k === "home_men_image" ? men : women;
-          return (
-            <div key={k} className="card bg-white p-4">
-              <p className="mb-2 font-bold">{k === "home_men_image" ? "MEN" : "WOMEN"}</p>
-              <div className={`aspect-[3/4] overflow-hidden rounded-ui ${k === "home_men_image" ? "bg-[#080808]" : "bg-[#fff8fc]"}`}>
-                {src && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={src} alt="" className="h-full w-full object-cover" />
-                )}
-              </div>
-              <div className="mt-3 flex gap-2">
-                <button className="btn btn-primary min-h-10 text-sm" disabled={busy === k} onClick={() => ref.current?.click()}>{busy === k ? "Subiendo…" : src ? "Cambiar foto" : "Subir foto"}</button>
-                {src && <button className="btn btn-ghost min-h-10 text-sm" onClick={() => clear(k)}>Quitar</button>}
-              </div>
-              <input ref={ref} type="file" accept="image/*" className="hidden" onChange={(e) => { upload(k, e.target.files?.[0]); e.target.value = ""; }} />
-            </div>
-          );
-        })}
-      </div>
+    <div className="max-w-2xl space-y-4">
+      <section className="card space-y-3 bg-white p-5">
+        <p className="font-bold">¿Cómo funciona el bajo pedido?</p>
+        <p className="hint">Este texto aparece en el inicio de MEN y WOMEN, junto al cuadro para subir la foto. Puedes usar saltos de línea.</p>
+        <textarea className="field min-h-48" value={text} onChange={(e) => setValues({ ...values, home_how_it_works: e.target.value })} placeholder="Explica a tus clientes cómo funciona: tiempos, anticipo, envío…" />
+        <button className="btn btn-primary" onClick={onSave}>Guardar texto</button>
+      </section>
     </div>
   );
 }
