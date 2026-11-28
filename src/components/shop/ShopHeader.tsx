@@ -19,10 +19,15 @@ export default function ShopHeader({ section }: { section: Section }) {
 
   return (
     <header className={`sticky top-0 z-40 border-b border-line ${section === "men" ? "men-solid" : "bg-[#fff8fc]/95 backdrop-blur"}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
-        <Link href={base} className="flex items-baseline gap-2" aria-label={`HYPE ${section.toUpperCase()} — inicio`}>
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
+        {/* HYPE exactamente al centro de la página; MEN/WOMEN cuelga a su derecha */}
+        <Link
+          href={base}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          aria-label={`HYPE ${section.toUpperCase()} — inicio`}
+        >
           {wordmark}
-          <span className="text-xs font-bold tracking-[0.25em] text-muted">{section.toUpperCase()}</span>
+          <span className="absolute bottom-1.5 left-full ml-2 text-xs font-bold tracking-[0.25em] text-muted">{section.toUpperCase()}</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-1">
