@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: P) {
         )}
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
         <Gallery images={images} alt={p.name} />
 
         <div className="lg:sticky lg:top-24 lg:self-start">

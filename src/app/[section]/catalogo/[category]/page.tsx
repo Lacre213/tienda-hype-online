@@ -27,7 +27,6 @@ export default async function CategoryPage({
     <CatalogView
       section={section as Section}
       title={cat.name}
-      categories={categories}
       products={products}
       activeSlug={cat.slug}
       q={q}

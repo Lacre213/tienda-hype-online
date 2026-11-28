@@ -29,7 +29,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
       </section>
 
       {/* Categorías */}
-      <section className="mt-6 sm:mt-10" aria-label="Categorías">
+      <section id="categorias" className="mt-6 scroll-mt-24 sm:mt-10" aria-label="Categorías">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {categories.map((c) => (
             <CategoryTile key={c.id} category={c} section={section} className={opt} />

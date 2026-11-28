@@ -1,64 +1,48 @@
 import Link from "next/link";
-import type { Category, Product, Section } from "@/lib/types";
-import { ProductGrid } from "./ProductCard";
-import PhotoSearchCTA from "./PhotoSearchCTA";
-import EmptyState from "./EmptyState";
+import type { Product, Section } from "@/lib/types";
+import ProductCard from "./ProductCard";
 import Icon from "@/components/ui/Icon";
+
+const SLOTS = 20;
 
 export default function CatalogView({
   section,
   title,
-  categories,
   products,
-  activeSlug,
-  q,
 }: {
   section: Section;
   title: string;
-  categories: Category[];
   products: Product[];
   activeSlug?: string;
   q?: string;
 }) {
-  const base = `/${section}/catalogo`;
-  const action = activeSlug ? `${base}/${activeSlug}` : base;
+  const opt = section === "men" ? "men-option" : "women-option";
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6">
       <h1 className="font-display text-4xl sm:text-6xl">{title}</h1>
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto">
-          <Link href={base} className="chip shrink-0" aria-pressed={!activeSlug}>Todo</Link>
-          {categories.map((c) => (
-            <Link key={c.id} href={`${base}/${c.slug}`} className="chip shrink-0" aria-pressed={activeSlug === c.slug}>
-              {c.name}
-            </Link>
-          ))}
-        </div>
-        <form action={action} className="relative sm:ml-auto sm:w-72" role="search">
-          <label htmlFor="q" className="sr-only">Buscar en el catálogo</label>
-          <input id="q" name="q" defaultValue={q} placeholder="Buscar marca o modelo" className="field pr-11" />
-          <button className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center text-muted" aria-label="Buscar">
-            <Icon name="search" size={20} />
-          </button>
-        </form>
-      </div>
-
+      {/* Solo una flechita para regresar al menú de categorías */}
       <div className="mt-5">
-        <PhotoSearchCTA section={section} category={activeSlug} compact />
+        <Link
+          href={`/${section}#categorias`}
+          className="chip inline-flex h-11 w-11 items-center justify-center p-0"
+          aria-label="Regresar a las categorías"
+          title="Regresar a las categorías"
+        >
+          <Icon name="back" size={20} />
+        </Link>
       </div>
 
-      <div className="mt-8">
-        {products.length ? (
-          <ProductGrid products={products} />
-        ) : (
-          <EmptyState
-            icon="search"
-            title={q ? `No encontramos "${q}" en el catálogo` : "Todavía no hay productos aquí"}
-            text="Envíanos una fotografía de lo que buscas y te ayudamos a localizarlo."
-            action={{ href: `/${section}/buscar-por-foto${activeSlug ? `?categoria=${activeSlug}` : ""}`, label: "Buscar por fotografía" }}
-          />
-        )}
+      {/* 20 publicaciones, 4 por fila (2 en celular). Los espacios sin producto se ven como marcos vacíos. */}
+      <div className="mt-8 grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {products.slice(0, SLOTS).map((p, i) => (
+          <div key={p.id} className={`card overflow-hidden p-2 ${opt}`}>
+            <ProductCard product={p} priority={i < 4} />
+          </div>
+        ))}
+        {Array.from({ length: Math.max(0, SLOTS - products.length) }, (_, i) => (
+          <div key={`vacio-${i}`} className={`card ${products.length ? "h-full" : "aspect-[4/5]"} ${opt}`} aria-hidden />
+        ))}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCategories, getProducts } from "@/lib/data";
+import { getProducts } from "@/lib/data";
 import type { Section } from "@/lib/types";
 import CatalogView from "@/components/shop/CatalogView";
 
@@ -14,6 +14,6 @@ export default async function CatalogPage({
 }) {
   const section = (await params).section as Section;
   const { q } = await searchParams;
-  const [categories, products] = await Promise.all([getCategories(), getProducts({ section, q })]);
-  return <CatalogView section={section} title="Catálogo" categories={categories} products={products} q={q} />;
+  const products = await getProducts({ section, q });
+  return <CatalogView section={section} title="Catálogo" products={products} q={q} />;
 }

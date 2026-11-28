@@ -16,7 +16,7 @@ export default function Gallery({ images, alt }: { images: { full: string; thumb
   return (
     <div>
       <div
-        className="relative aspect-square overflow-hidden rounded-card bg-surface-2 sm:aspect-[4/5]"
+        className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-2"
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touch.current === null) return;
