@@ -382,7 +382,68 @@ textarea.field {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("/brand/patron-logo-fondo.svg") repeat;
+  background: url("/brand/patron-logo-fondo-verde.svg") repeat;
   background-size: 114.4px 114.6px;
   background-position: 30px 28px;
+}
+
+/* ---------- WOMEN: fondo de algodón de azúcar con logos rosa claro ---------- */
+.women-cotton {
+  position: relative;
+  isolation: isolate;
+  background: #e3608a;
+}
+.women-cotton::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/textures/algodon-rosa.jpg") center / cover no-repeat;
+}
+.women-cotton::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/brand/patron-logo-fondo-rosa.svg?v=4") repeat;
+  background-size: 114.4px 114.6px;
+  background-position: 30px 28px;
+}
+/* Cuadros de opción de WOMEN: rosa fuerte, letras negras, borde negro delgado */
+[data-section="women"] .women-option {
+  background: #e5417d;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 4px;
+  --muted: #3d0a1f;
+  --accent: #000;
+  --accent-text: #fff;
+}
+[data-section="women"] .women-option:hover {
+  border-color: #000;
+  background: #ec5a8f;
+}
+[data-section="women"] .women-option .font-display {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+/* Encabezado y pie negros en WOMEN */
+[data-section="women"] .shop-black {
+  background: #000;
+  --surface: #141414;
+  --surface-2: #222222;
+  --accent: #ff5fae;
+  --accent-text: #000000;
+  --text: #ffffff;
+  --muted: #f3b6cf;
+  --line: #2a2a2a;
+  color: #fff;
+}
+/* Textos sueltos sobre el algodón */
+[data-section="women"] .on-cotton {
+  --text: #1a0610;
+  --muted: #3d0a1f;
 }

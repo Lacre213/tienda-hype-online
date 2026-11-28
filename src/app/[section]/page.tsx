@@ -10,33 +10,26 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
   const [settings, categories, refs] = await Promise.all([getSettings(), getCategories(), getReferences(section, 8)]);
   const howItWorks = settingText(settings, "home_how_it_works").trim();
   const men = section === "men";
+  const opt = men ? "men-option" : "women-option";
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* Bloque principal: frase · subir foto · espacio libre (alineados con las columnas de categorías) */}
-      {men ? (
-        <section className="mt-4 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Buscar por foto">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* Bloque principal: frase (MEN) · subir foto · espacio libre (alineados con las columnas de categorías) */}
+      <section className="mt-4 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Buscar por foto">
+        {men ? (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src="/brand/frase-men.png"
             alt="La vida es muy corta para no tener estilo"
             className="mx-auto w-full object-contain sm:max-w-[92%]"
           />
-          <HeroUpload section={section} className="men-option" />
-          {/* Espacio libre a la derecha */}
+        ) : (
           <div className="hidden sm:block" aria-hidden />
-        </section>
-      ) : (
-        <section className="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4" aria-label="Buscar por foto">
-          <HeroUpload section={section} />
-          <div className="card women-candy flex flex-col justify-center overflow-hidden p-4 sm:p-8">
-            <h1 className="font-display text-xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
-            <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
-              {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
-            </p>
-          </div>
-        </section>
-      )}
+        )}
+        <HeroUpload section={section} className={`${opt} ${men ? "" : "col-span-2 mx-auto max-w-sm sm:col-span-1 sm:max-w-none"}`} />
+        {/* Espacio libre a la derecha */}
+        <div className="hidden sm:block" aria-hidden />
+      </section>
 
       {/* Categorías */}
       <section className="mt-6 sm:mt-10" aria-label="Categorías">
@@ -45,7 +38,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
             <Link
               key={c.id}
               href={`/${section}/catalogo/${c.slug}`}
-              className={`card flex min-h-24 items-end p-3 transition-colors hover:border-accent sm:min-h-32 sm:p-5 ${men ? "men-option" : ""}`}
+              className={`card flex min-h-24 items-end p-3 transition-colors hover:border-accent sm:min-h-32 sm:p-5 ${opt}`}
             >
               <span className="font-display min-w-0 break-words text-lg leading-tight sm:text-2xl">{c.name}</span>
             </Link>
@@ -53,9 +46,9 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
         </div>
       </section>
 
-      {/* Cómo funciona el bajo pedido (en MEN va debajo de las categorías) */}
-      {men && (
-        <section className="card men-option mt-6 p-5 sm:mt-10 sm:p-8">
+      {/* Cómo funciona el bajo pedido (debajo de las categorías) */}
+      {(
+        <section className={`card ${opt} mt-6 p-5 sm:mt-10 sm:p-8`}>
           <h1 className="font-display text-2xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
           <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
             {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
@@ -64,7 +57,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
       )}
 
       {/* Envíos realizados / evidencias de venta */}
-      <section className="mt-12">
+      <section className="on-cotton mt-12">
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl">Envíos realizados</h2>
@@ -81,7 +74,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
             ))}
           </div>
         ) : (
-          <EmptyState className={men ? "men-option" : ""} icon="box" title="Muy pronto" text="Aquí publicaremos las fotos de los pedidos que entreguemos." />
+          <EmptyState className={opt} icon="box" title="Muy pronto" text="Aquí publicaremos las fotos de los pedidos que entreguemos." />
         )}
       </section>
     </div>
