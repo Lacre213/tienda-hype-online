@@ -375,3 +375,14 @@ textarea.field {
 [data-section="men"] .men-solid {
   background: #000;
 }
+/* Patrón del logo en gris, disimulado sobre la fibra de carbono (MEN) */
+.men-weave::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/brand/patron-logo-fondo.svg") repeat;
+  background-size: 114.4px 114.6px;
+  background-position: 30px 28px;
+}
