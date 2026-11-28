@@ -38,7 +38,7 @@ export default function HeroUpload({ section, className = "" }: { section: Secti
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg sm:h-16 sm:w-16">
           <Icon name="image" size={28} />
         </span>
-        <span className="text-base font-bold leading-tight sm:text-lg">Sube la foto de lo que buscas</span>
+        <span className="chrome-text text-base font-bold leading-tight sm:text-lg">Sube la foto de lo que buscas</span>
         <span className="text-xs text-muted sm:text-sm">Abre tu galería</span>
       </button>
       <input

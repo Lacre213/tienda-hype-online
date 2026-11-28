@@ -24,7 +24,7 @@ export default function ShopFooter({
           <p className="font-display text-2xl">HYPE {section.toUpperCase()}</p>
           <p className="mt-2 text-sm text-muted">
             ¿No encuentras lo que buscas?{" "}
-            <Link href={`${base}/buscar-por-foto`} className="font-bold text-fg underline underline-offset-4">
+            <Link href={`${base}/buscar-por-foto`} className="chrome-text font-bold text-fg underline underline-offset-4">
               Envíanos una foto
             </Link>
             .
@@ -35,7 +35,7 @@ export default function ShopFooter({
           </div>
         </div>
         <div>
-          <p className="text-sm font-bold">Información</p>
+          <p className="chrome-text text-sm font-bold">Información</p>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             {pages.map((p) => (
               <li key={p.slug}>
@@ -47,7 +47,7 @@ export default function ShopFooter({
           </ul>
         </div>
         <div>
-          <p className="text-sm font-bold">Atención al cliente</p>
+          <p className="chrome-text text-sm font-bold">Atención al cliente</p>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><Link href={`${base}/atencion`} className="hover:text-fg">Escríbenos</Link></li>
             {whatsapp && (

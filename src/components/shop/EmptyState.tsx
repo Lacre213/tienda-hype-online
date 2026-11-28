@@ -19,7 +19,7 @@ export default function EmptyState({
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted">
         <Icon name={icon} size={26} />
       </span>
-      <p className="mt-4 text-lg font-bold">{title}</p>
+      <p className="chrome-text mt-4 text-lg font-bold">{title}</p>
       {text && <p className="mt-1 max-w-md text-sm text-muted">{text}</p>}
       {action && (
         <Link href={action.href} className="btn btn-primary mt-6">
