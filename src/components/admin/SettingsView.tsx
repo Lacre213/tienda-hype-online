@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { PageHeader, Segmented, Toggle, useLookups, useToast } from "./ui";
 import Icon from "@/components/ui/Icon";
-import { friendlyError, slugify } from "@/lib/format";
+import { friendlyError, publicImage, slugify } from "@/lib/format";
+import { uploadOptimized, validateImageFile } from "@/lib/images";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Tab = "general" | "portada" | "categorias" | "tallas" | "colores" | "bot" | "paginas";
@@ -175,12 +176,53 @@ function CategoriesTab() {
           <button className="flex h-9 w-9 items-center justify-center disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Subir"><Icon name="back" size={16} className="rotate-90" /></button>
           <button className="flex h-9 w-9 items-center justify-center disabled:opacity-30" disabled={i === lk.categories.length - 1} onClick={() => move(i, 1)} aria-label="Bajar"><Icon name="back" size={16} className="-rotate-90" /></button>
           <button className="flex h-9 w-9 items-center justify-center text-bad" onClick={() => remove(c.id)} aria-label="Eliminar"><Icon name="trash" size={16} /></button>
+          <div className="flex w-full flex-wrap gap-3 border-t border-line pt-3">
+            <p className="hint w-full">Foto que aparece al pasar el cursor sobre la categoría (sin personas):</p>
+            <HoverPhoto label="MEN" path={c.hover_image_men ?? null} onChange={(p) => update(c.id, { hover_image_men: p })} />
+            <HoverPhoto label="WOMEN" path={c.hover_image_women ?? null} onChange={(p) => update(c.id, { hover_image_women: p })} />
+          </div>
         </div>
       ))}
       <div className="flex gap-2">
         <input className="field" placeholder="Nueva categoría (ej. Bolsos)" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
         <button className="btn btn-primary shrink-0" onClick={add}>Agregar</button>
       </div>
+    </div>
+  );
+}
+
+/** Subir, cambiar o quitar la foto de una categoría (una por sección). */
+function HoverPhoto({ label, path, onChange }: { label: string; path: string | null; onChange: (p: string | null) => void }) {
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const src = publicImage("catalogo", path ?? "");
+  async function pick(f: File | undefined) {
+    if (!f) return;
+    const err = validateImageFile(f);
+    if (err) return toast(err, "bad");
+    setBusy(true);
+    try {
+      const up = await uploadOptimized("catalogo", "categorias", f);
+      onChange(up.path);
+      toast(`Foto de ${label} guardada`);
+    } catch (e) {
+      toast(friendlyError(e), "bad");
+    }
+    setBusy(false);
+  }
+  return (
+    <div className="flex items-center gap-2">
+      <div className="h-14 w-20 overflow-hidden rounded-ui bg-surface-2">
+        {src && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt="" className="h-full w-full object-cover" />
+        )}
+      </div>
+      <label className="btn btn-ghost min-h-9 cursor-pointer px-3 text-xs">
+        {busy ? "Subiendo…" : src ? `Cambiar ${label}` : `Foto ${label}`}
+        <input type="file" accept="image/*" className="hidden" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+      </label>
+      {src && <button className="text-xs font-bold text-bad underline" onClick={() => onChange(null)}>Quitar</button>}
     </div>
   );
 }

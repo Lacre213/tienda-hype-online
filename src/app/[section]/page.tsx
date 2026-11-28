@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCategories, getReferences, getSettings, settingText } from "@/lib/data";
 import type { Section } from "@/lib/types";
 import HeroUpload from "@/components/shop/HeroUpload";
+import CategoryTile from "@/components/shop/CategoryTile";
 import ReferenceCard from "@/components/shop/ReferenceCard";
 import EmptyState from "@/components/shop/EmptyState";
 
@@ -14,19 +15,15 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* Bloque principal: frase (MEN) · subir foto · espacio libre (alineados con las columnas de categorías) */}
+      {/* Bloque principal: frase · subir foto · espacio libre (alineados con las columnas de categorías) */}
       <section className="mt-4 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Buscar por foto">
-        {men ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src="/brand/frase-men.png"
-            alt="La vida es muy corta para no tener estilo"
-            className="mx-auto w-full object-contain sm:max-w-[92%]"
-          />
-        ) : (
-          <div className="hidden sm:block" aria-hidden />
-        )}
-        <HeroUpload section={section} className={`${opt} ${men ? "" : "col-span-2 mx-auto max-w-sm sm:col-span-1 sm:max-w-none"}`} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={men ? "/brand/frase-men.png" : "/brand/frase-women-negra.png?v=2"}
+          alt="La vida es muy corta para no tener estilo"
+          className="mx-auto w-full object-contain sm:max-w-[92%]"
+        />
+        <HeroUpload section={section} className={opt} />
         {/* Espacio libre a la derecha */}
         <div className="hidden sm:block" aria-hidden />
       </section>
@@ -35,13 +32,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
       <section className="mt-6 sm:mt-10" aria-label="Categorías">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {categories.map((c) => (
-            <Link
-              key={c.id}
-              href={`/${section}/catalogo/${c.slug}`}
-              className={`card flex min-h-24 items-end p-3 transition-colors hover:border-accent sm:min-h-32 sm:p-5 ${opt}`}
-            >
-              <span className="font-display min-w-0 break-words text-lg leading-tight sm:text-2xl">{c.name}</span>
-            </Link>
+            <CategoryTile key={c.id} category={c} section={section} className={opt} />
           ))}
         </div>
       </section>

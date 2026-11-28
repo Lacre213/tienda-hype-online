@@ -21,6 +21,8 @@ export function dateTime(d: string | null | undefined) {
 
 export function publicImage(bucket: string, path: string | null | undefined) {
   if (!path) return null;
+  // Rutas que empiezan con "/" son imágenes de muestra dentro de la propia página (carpeta public)
+  if (path.startsWith("/")) return path;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`;
 }
 

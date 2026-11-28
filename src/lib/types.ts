@@ -14,6 +14,8 @@ export type Category = {
   sort: number;
   active: boolean;
   default_size_system_id: string | null;
+  hover_image_men?: string | null;
+  hover_image_women?: string | null;
 };
 
 export type SizeSystem = { id: string; code: string; name: string; kind: string; sort: number };
