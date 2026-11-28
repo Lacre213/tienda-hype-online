@@ -342,3 +342,36 @@ textarea.field {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- MEN: tejido tipo fibra de carbono (ejemplo) ---------- */
+.men-weave {
+  position: relative;
+  isolation: isolate;
+  background: #030303;
+}
+.men-weave::before {
+  content: "";
+  position: fixed;
+  top: -60vmax;
+  left: -60vmax;
+  width: 220vmax;
+  height: 220vmax;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.82)), url("/textures/carbon-weave.svg") repeat;
+  background-size: 100% 100%, 28px 28px;
+  transform: rotate(-20deg);
+}
+/* Verde tipo Ford Focus RS Mk2 (Ultimate Green) para el borde de cada opción */
+[data-section="men"] .men-option {
+  border-color: #6fa81c;
+  border-width: 2px;
+  background: #000;
+}
+[data-section="men"] .men-option:hover {
+  border-color: #8fd12a;
+}
+/* Encabezado y pie de página negros sólidos en MEN */
+[data-section="men"] .men-solid {
+  background: #000;
+}

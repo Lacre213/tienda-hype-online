@@ -15,7 +15,7 @@ export function takePendingPhotos(): File[] {
 }
 
 /** Cuadro del inicio: abre la galería del cliente y lo lleva al formulario con sus fotos. */
-export default function HeroUpload({ section }: { section: Section }) {
+export default function HeroUpload({ section, className = "" }: { section: Section; className?: string }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
 
@@ -33,7 +33,7 @@ export default function HeroUpload({ section }: { section: Section }) {
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className="card flex aspect-square w-full flex-col items-center justify-center gap-3 p-4 text-center transition-colors hover:border-accent"
+        className={`card flex aspect-square w-full flex-col items-center justify-center gap-3 p-4 text-center transition-colors hover:border-accent ${className}`}
       >
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg sm:h-16 sm:w-16">
           <Icon name="image" size={28} />

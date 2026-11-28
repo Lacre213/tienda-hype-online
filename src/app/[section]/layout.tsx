@@ -32,7 +32,7 @@ export default async function SectionLayout({
     <CartProvider>
       <div
         data-section={section}
-        className={`flex min-h-dvh flex-col bg-bg text-fg ${section === "men" ? "men-grain" : ""}`}
+        className={`flex min-h-dvh flex-col bg-bg text-fg ${section === "men" ? "men-weave" : ""}`}
       >
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-surface focus:p-3">
           Saltar al contenido

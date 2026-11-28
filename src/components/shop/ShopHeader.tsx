@@ -18,7 +18,7 @@ export default function ShopHeader({ section }: { section: Section }) {
     );
 
   return (
-    <header className={`sticky top-0 z-40 border-b border-line ${section === "men" ? "bg-[#080808]/95" : "bg-[#fff8fc]/95"} backdrop-blur`}>
+    <header className={`sticky top-0 z-40 border-b border-line ${section === "men" ? "men-solid" : "bg-[#fff8fc]/95 backdrop-blur"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
         <Link href={base} className="flex items-baseline gap-2" aria-label={`HYPE ${section.toUpperCase()} — inicio`}>
           {wordmark}

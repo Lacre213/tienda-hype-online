@@ -6,14 +6,16 @@ export default function EmptyState({
   title,
   text,
   action,
+  className = "",
 }: {
   icon?: string;
   title: string;
   text?: string;
   action?: { href: string; label: string };
+  className?: string;
 }) {
   return (
-    <div className="card flex flex-col items-center px-6 py-14 text-center">
+    <div className={`card flex flex-col items-center px-6 py-14 text-center ${className}`}>
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted">
         <Icon name={icon} size={26} />
       </span>

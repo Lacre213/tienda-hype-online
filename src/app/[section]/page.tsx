@@ -15,8 +15,8 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
     <div className="mx-auto max-w-7xl px-4">
       {/* Bloque principal: subir foto + cómo funciona el bajo pedido */}
       <section className="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4" aria-label="Buscar por foto">
-        <HeroUpload section={section} />
-        <div className={`card flex flex-col justify-center overflow-hidden p-4 sm:p-8 ${men ? "men-concrete" : "women-candy"}`}>
+        <HeroUpload section={section} className={men ? "men-option" : ""} />
+        <div className={`card flex flex-col justify-center overflow-hidden p-4 sm:p-8 ${men ? "men-option" : "women-candy"}`}>
           <h1 className="font-display text-xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
           <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
             {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
@@ -31,7 +31,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
             <Link
               key={c.id}
               href={`/${section}/catalogo/${c.slug}`}
-              className={`card flex min-h-20 items-end p-3 transition-colors hover:border-accent sm:min-h-28 sm:p-4 ${men ? "men-brushed" : ""}`}
+              className={`card flex min-h-20 items-end p-3 transition-colors hover:border-accent sm:min-h-28 sm:p-4 ${men ? "men-option" : ""}`}
             >
               <span className="font-display min-w-0 break-words text-[14px] leading-tight sm:text-2xl lg:text-xl">{c.name}</span>
             </Link>
@@ -57,7 +57,7 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
             ))}
           </div>
         ) : (
-          <EmptyState icon="box" title="Muy pronto" text="Aquí publicaremos las fotos de los pedidos que entreguemos." />
+          <EmptyState className={men ? "men-option" : ""} icon="box" title="Muy pronto" text="Aquí publicaremos las fotos de los pedidos que entreguemos." />
         )}
       </section>
     </div>

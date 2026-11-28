@@ -18,7 +18,7 @@ export default function ShopFooter({
   const base = `/${section}`;
   const other = section === "men" ? "women" : "men";
   return (
-    <footer className="mt-16 border-t border-line">
+    <footer className="men-solid mt-16 border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
           <p className="font-display text-2xl">HYPE {section.toUpperCase()}</p>
