@@ -27,7 +27,7 @@ export default function ShopHeader({ section }: { section: Section }) {
           aria-label={`HYPE ${section.toUpperCase()} — inicio`}
         >
           {wordmark}
-          <span className="absolute bottom-1.5 left-full ml-2 text-xs font-bold tracking-[0.25em] text-muted">{section.toUpperCase()}</span>
+          <span className="absolute bottom-1.5 left-full ml-2 hidden text-xs sm:inline font-bold tracking-[0.25em] text-muted">{section.toUpperCase()}</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-1">

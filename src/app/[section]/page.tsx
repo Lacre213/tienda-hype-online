@@ -13,18 +13,30 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* Bloque principal: subir foto + cómo funciona el bajo pedido */}
-      <section className="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,0.55fr)] sm:gap-4" aria-label="Buscar por foto">
-        <HeroUpload section={section} className={men ? "men-option" : ""} />
-        <div className={`card flex flex-col justify-center overflow-hidden p-4 sm:p-8 ${men ? "men-option" : "women-candy"}`}>
-          <h1 className="font-display text-xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
-          <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
-            {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
-          </p>
-        </div>
-        {/* Espacio libre para letras sobre el fondo */}
-        <div className="hidden sm:block" aria-hidden />
-      </section>
+      {/* Bloque principal: frase · subir foto · espacio libre (alineados con las columnas de categorías) */}
+      {men ? (
+        <section className="mt-4 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Buscar por foto">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/frase-men.png"
+            alt="La vida es muy corta para no tener estilo"
+            className="mx-auto w-full object-contain sm:max-w-[92%]"
+          />
+          <HeroUpload section={section} className="men-option" />
+          {/* Espacio libre a la derecha */}
+          <div className="hidden sm:block" aria-hidden />
+        </section>
+      ) : (
+        <section className="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4" aria-label="Buscar por foto">
+          <HeroUpload section={section} />
+          <div className="card women-candy flex flex-col justify-center overflow-hidden p-4 sm:p-8">
+            <h1 className="font-display text-xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
+            <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
+              {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Categorías */}
       <section className="mt-6 sm:mt-10" aria-label="Categorías">
@@ -40,6 +52,16 @@ export default async function SectionHome({ params }: { params: Promise<{ sectio
           ))}
         </div>
       </section>
+
+      {/* Cómo funciona el bajo pedido (en MEN va debajo de las categorías) */}
+      {men && (
+        <section className="card men-option mt-6 p-5 sm:mt-10 sm:p-8">
+          <h1 className="font-display text-2xl leading-tight sm:text-4xl">¿Cómo funciona el bajo pedido?</h1>
+          <p className="mt-2 whitespace-pre-line text-sm text-muted sm:mt-4 sm:text-base">
+            {howItWorks || "Sube la foto del producto que buscas y te enviamos opciones."}
+          </p>
+        </section>
+      )}
 
       {/* Envíos realizados / evidencias de venta */}
       <section className="mt-12">
