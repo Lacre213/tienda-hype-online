@@ -475,3 +475,76 @@ textarea.field {
 [data-section="men"] .chrome-icons svg {
   stroke: url(#chrome-stroke);
 }
+
+/* ---------- MEN: algodón de azúcar azul cielo con logos negros ---------- */
+.men-weave.men-sky {
+  background: #4fb0ea;
+}
+.men-weave.men-sky::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -2;
+  transform: none;
+  background: url("/textures/algodon-azul.jpg") center / cover no-repeat;
+}
+.men-weave.men-sky::after {
+  background: url("/brand/patron-logo-fondo-rosa.svg?v=4") repeat;
+  background-size: 114.4px 114.6px;
+  background-position: 30px 28px;
+}
+/* MEN azul: cuadros azul cielo con delineado negro y letras negras (como WOMEN) */
+.men-sky main {
+  --text: #04141f;
+  --muted: #0b3550;
+  color: var(--text);
+}
+.men-sky .men-option {
+  background: #2f9bea;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 4px;
+  --muted: #062a44;
+  --accent: #000;
+  --accent-text: #fff;
+}
+.men-sky .men-option:hover {
+  border-color: #000;
+  background: #4fb0f0;
+}
+.men-sky main .font-display,
+.men-sky main .chrome-text {
+  background: none;
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+.men-sky main .bg-accent,
+.men-sky main .btn-primary {
+  background: #000;
+  color: #fff;
+}
+/* Frase en negro, igual que en WOMEN */
+.men-sky img[src="/brand/frase-men.png"] {
+  content: url("/brand/frase-women-negra.png?v=2");
+}
+/* Nombres de categorías en negro (los de WOMEN) */
+.men-sky img[src="/brand/categorias/men-sneakers.png"] {
+  content: url("/brand/categorias/women-sneakers.png");
+}
+.men-sky img[src="/brand/categorias/men-playeras.png"] {
+  content: url("/brand/categorias/women-playeras.png");
+}
+.men-sky img[src="/brand/categorias/men-sudaderas.png"] {
+  content: url("/brand/categorias/women-sudaderas.png");
+}
+.men-sky img[src="/brand/categorias/men-pantalones.png"] {
+  content: url("/brand/categorias/women-pantalones.png");
+}
+.men-sky img[src="/brand/categorias/men-gorras.png"] {
+  content: url("/brand/categorias/women-gorras.png");
+}
+.men-sky img[src="/brand/categorias/men-accesorios.png"] {
+  content: url("/brand/categorias/women-accesorios.png");
+}
