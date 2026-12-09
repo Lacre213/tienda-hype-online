@@ -7,8 +7,8 @@ import type { Section } from "@/lib/types";
 /**
  * Portada: fondo blanco, sin colores. Dos cuadros remarcados en negro:
  * M (Mujer → WOMEN) primero y H (Hombre → MEN) después.
- * Al pasar el cursor por la H se ve el diseño de MEN (fibra de carbono,
- * logos y marco verde) y aparece "para caballeros". En la M, el de WOMEN
+ * Al pasar el cursor por la H se ve el diseño de MEN (algodón azul,
+ * logos negros y marco azul) y aparece "para caballeros". En la M, el de WOMEN
  * (algodón de azúcar, logos negros y marco rosa) y aparece "para damas".
  */
 const OPTIONS: { section: Section; letter: string; label: string; hint: string }[] = [
@@ -20,7 +20,7 @@ const OPTIONS: { section: Section; letter: string; label: string; hint: string }
 const ON = "group-hover:opacity-100 group-focus-visible:opacity-100 group-data-[state=grow]:opacity-100";
 const OFF = "group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[state=grow]:opacity-0";
 
-/** H de MEN: negra normalmente; con fibra de carbono, logos y marco verde al pasar el cursor. */
+/** H de MEN: negra normalmente; con algodón azul, logos negros y marco azul al pasar el cursor. */
 function LetterH() {
   const id = useId().replace(/:/g, "");
   const text = (props: React.SVGProps<SVGTextElement>) => (
@@ -31,20 +31,19 @@ function LetterH() {
   return (
     <svg viewBox="0 0 110 100" className="h-[30vw] w-auto md:h-[17.5vw]" aria-hidden>
       <defs>
-        <pattern id={`w${id}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
-          <image href="/textures/carbon-weave.svg" width="7" height="7" />
+        <pattern id={`w${id}`} width="110" height="100" patternUnits="userSpaceOnUse">
+          <image href="/textures/algodon-azul.jpg" width="110" height="100" preserveAspectRatio="xMidYMid slice" />
         </pattern>
         <pattern id={`l${id}`} width="28.6" height="28.65" patternUnits="userSpaceOnUse" x="7.5" y="7">
-          <image href="/brand/patron-logo-fondo-verde.svg" width="28.6" height="28.65" />
+          <image href="/brand/patron-logo-fondo-rosa.svg" width="28.6" height="28.65" />
         </pattern>
       </defs>
       <g fontSize="128" fontWeight="900" textAnchor="middle" style={{ fontFamily: "var(--font-archivo), Arial, sans-serif" }}>
         <g className={`transition-opacity duration-300 ${OFF}`}>{text({ fill: "#000" })}</g>
         <g className={`opacity-0 transition-opacity duration-300 ${ON}`}>
           {text({ fill: `url(#w${id})` })}
-          {text({ fill: "rgb(0 0 0 / 0.82)" })}
           {text({ fill: `url(#l${id})` })}
-          {text({ fill: "none", stroke: "#6fa81c", strokeWidth: 1.6, strokeLinejoin: "round" })}
+          {text({ fill: "none", stroke: "#2f9bea", strokeWidth: 1.6, strokeLinejoin: "round" })}
         </g>
       </g>
     </svg>
@@ -116,7 +115,7 @@ export default function HomeChooser() {
             {men ? <LetterH /> : <LetterM />}
             <span
               className={`absolute inset-x-0 bottom-[7%] text-center text-sm font-bold uppercase tracking-[0.35em] opacity-0 transition-opacity duration-300 md:text-base ${ON} ${
-                men ? "text-[#6fa81c]" : "text-[#e5417d]"
+                men ? "text-[#2f9bea]" : "text-[#e5417d]"
               }`}
               aria-hidden
             >

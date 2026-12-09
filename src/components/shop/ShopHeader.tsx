@@ -9,9 +9,9 @@ import type { Section } from "@/lib/types";
 export default function ShopHeader({ section }: { section: Section }) {
   const { count, ready } = useCart();
   const base = `/${section}`;
-  const logo = section === "men" ? "/brand/logo-t-icono-verde.svg" : "/brand/logo-t-icono-rosa.svg";
+  const logo = section === "men" ? "/brand/logo-t-icono-azul.svg" : "/brand/logo-t-icono-rosa.svg";
 
-  // Logo de la "t" pegado a una orilla del encabezado (verde en MEN, rosa en WOMEN)
+  // Logo de la "t" pegado a una orilla del encabezado (azul en MEN, rosa en WOMEN)
   const edgeLogo = (side: "left" | "right") => (
     <Link
       href={base}
