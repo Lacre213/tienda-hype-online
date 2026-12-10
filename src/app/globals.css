@@ -501,18 +501,18 @@ textarea.field {
   --muted: #0b3550;
   color: var(--text);
 }
+/* Cuadros de MEN: algodón de azúcar (sin logos) con marco grueso azul marino */
 .men-sky .men-option {
-  background: #2f9bea;
+  background: url("/textures/algodon-azul.jpg") center / cover no-repeat;
   color: #000;
-  border: 1px solid #000;
+  border: 5px solid #0a1a6e;
   border-radius: 4px;
   --muted: #062a44;
   --accent: #000;
   --accent-text: #fff;
 }
 .men-sky .men-option:hover {
-  border-color: #000;
-  background: #4fb0f0;
+  border-color: #0a1a6e;
 }
 .men-sky main .font-display,
 .men-sky main .chrome-text {

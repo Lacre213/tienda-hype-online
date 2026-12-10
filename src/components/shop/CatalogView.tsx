@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Product, Section } from "@/lib/types";
 import { AvailabilityBadge } from "./ProductCard";
-import Icon from "@/components/ui/Icon";
+import BackArrow from "./BackArrow";
 import { money, publicImage } from "@/lib/format";
 
 /** 12 publicaciones: 3 filas de 4 columnas (2 columnas en celular). */
@@ -53,14 +53,7 @@ export default function CatalogView({
 
       {/* Solo una flechita para regresar al menú de categorías */}
       <div className="mt-5">
-        <Link
-          href={`/${section}#categorias`}
-          className="chip inline-flex h-11 w-11 items-center justify-center p-0"
-          aria-label="Regresar a las categorías"
-          title="Regresar a las categorías"
-        >
-          <Icon name="back" size={20} />
-        </Link>
+        <BackArrow href={`/${section}#categorias`} label="Regresar a las categorías" section={section} />
       </div>
 
       {/* Cuadros pequeños: los espacios sin producto se ven como marcos vacíos. */}

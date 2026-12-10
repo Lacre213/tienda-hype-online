@@ -33,13 +33,13 @@ export default function HeroUpload({ section, className = "" }: { section: Secti
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className={`card flex aspect-square w-full flex-col items-center justify-center gap-3 p-4 text-center transition-colors hover:border-accent ${className}`}
+        className={`card flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-2 text-center sm:gap-3 sm:p-4 transition-colors hover:border-accent ${className}`}
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg sm:h-16 sm:w-16">
-          <Icon name="image" size={28} />
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-fg sm:h-16 sm:w-16">
+          <Icon name="image" size={22} />
         </span>
-        <span className="chrome-text text-base font-bold leading-tight sm:text-lg">Sube la foto de lo que buscas</span>
-        <span className="text-xs text-muted sm:text-sm">Abre tu galería</span>
+        <span className="chrome-text text-[11px] font-bold leading-tight sm:text-lg">Sube la foto de lo que buscas</span>
+        <span className="hidden text-muted sm:inline sm:text-sm">Abre tu galería</span>
       </button>
       <input
         ref={input}
