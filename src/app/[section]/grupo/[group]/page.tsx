@@ -31,8 +31,9 @@ export default async function GroupPage({ params }: { params: Promise<{ section:
         <BackArrow href={`/${section}#categorias`} label="Regresar al inicio" section={section} />
       </div>
 
-      {/* Subcategorías en columnas altas, una junto a otra, con el nombre arriba. Al pasar el cursor, la columna crece hasta volverse un cuadro. */}
-      <div className="mt-6 flex gap-2 [--h:min(44vw,520px)] sm:gap-4" style={{ height: "var(--h)" }}>
+      {/* Subcategorías en columnas altas, una junto a otra, con el nombre arriba. Todas miden lo mismo que las 5 de Torso,
+          aunque el grupo tenga menos. Al pasar el cursor, la columna crece hasta volverse un cuadro. */}
+      <div className="mt-6 flex justify-center gap-[var(--gap)] [--gap:0.5rem] [--h:min(44vw,520px)] sm:[--gap:1rem]" style={{ height: "var(--h)" }}>
         {group.subs.map((s) => {
           const cat = categories.find((c) => c.slug === s.slug);
           // Nombre horizontal arriba; si hay foto, aparece al pasar el cursor (cuando la columna se vuelve cuadro)
@@ -55,7 +56,7 @@ export default async function GroupPage({ params }: { params: Promise<{ section:
               )}
             </>
           );
-          const cls = `card group relative flex min-w-0 flex-[1_1_0%] items-start [container-type:inline-size] justify-center overflow-hidden p-2 pt-4 transition-[flex] duration-300 ease-out hover:flex-[0_0_var(--h)] focus-visible:flex-[0_0_var(--h)] sm:p-3 sm:pt-6 ${opt}`;
+          const cls = `card group relative flex min-w-0 flex-[0_1_calc((100%_-_4*var(--gap))/5)] items-start [container-type:inline-size] justify-center overflow-hidden p-2 pt-4 transition-[flex] duration-300 ease-out hover:flex-[0_0_var(--h)] focus-visible:flex-[0_0_var(--h)] sm:p-3 sm:pt-6 ${opt}`;
           // MEN: algodón y marco azul marino vienen de .men-option (globals.css). WOMEN: algodón rosa.
           const cotton = section === "men" ? undefined : { background: "url(/textures/algodon-rosa.jpg) center / cover no-repeat" };
           return cat ? (
